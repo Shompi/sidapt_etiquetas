@@ -29,9 +29,9 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: .fromSeed(seedColor: Colors.deepPurple, brightness: Brightness.dark),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'Etiquetas'),
     );
   }
 }
@@ -55,7 +55,15 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  String _infoEtiqueta = "0000";
+  String _infoEtiqueta = "0000;0000;0000";
+  String _idPasillo = "B000000A";
+  final double _qrMaxSize = 250.0;
+
+  void createQrPasillo(String id) {
+    setState(() {
+      _idPasillo = id;
+    });
+  }
 
   void createVoucher({
     String? itemCode,
@@ -87,58 +95,68 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
       ),
       body: Center(
-        child: Column(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 500, maxHeight: 500),
-              child: PrettyQrView.data(
-                key: ValueKey(_infoEtiqueta),
-                data: _infoEtiqueta,
-                errorCorrectLevel: QrErrorCorrectLevel.Q,
-                decoration: const PrettyQrDecoration(
-                  shape: PrettyQrShape.custom(
-                    PrettyQrSquaresSymbol(),
-                    finderPattern: PrettyQrSquaresSymbol(),
-                    alignmentPatterns: PrettyQrSquaresSymbol(),
-                  ),
-                  quietZone: PrettyQrQuietZone.standard,
-                  image: PrettyQrDecorationImage(
-                    image: AssetImage("lib/images/sidapt.png"),
-                  ),
+            Column(
+              children: [
+                Text(
+                  "QR Úbicación",
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
-              ),
-            ),
-            ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 200),
-              child: ElevatedButton(
-                onPressed: () => {
-                  createVoucher(
-                    itemCode: "abcd",
-                    itemExpiryDate: "10/10/10",
-                    itemLote: "123456",
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: _qrMaxSize,
+                    maxHeight: _qrMaxSize,
                   ),
-                },
-                child: Padding(
-                  padding: EdgeInsets.all(8),
-                  child: Row(
-                    spacing: 8,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.arrow_circle_right_outlined),
-                      Text(
-                        "Generar QR",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
+                  child: PrettyQrView.data(
+                    key: ValueKey(_infoEtiqueta),
+                    data: _infoEtiqueta,
+                    errorCorrectLevel: QrErrorCorrectLevel.Q,
+                    decoration: const PrettyQrDecoration(
+                      background: Colors.white,
+                      shape: PrettyQrShape.custom(
+                        PrettyQrSquaresSymbol(),
+                        finderPattern: PrettyQrSquaresSymbol(),
+                        alignmentPatterns: PrettyQrSquaresSymbol(),
                       ),
-                    ],
+                      quietZone: PrettyQrQuietZone.pixels(4),
+                      image: PrettyQrDecorationImage(
+                        image: AssetImage("lib/images/sidapt.png"),
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                Text(
+                  "QR Artículo",
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                ),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: _qrMaxSize,
+                    maxHeight: _qrMaxSize,
+                  ),
+                  child: PrettyQrView.data(
+                    key: ValueKey(_infoEtiqueta),
+                    data: _infoEtiqueta,
+                    errorCorrectLevel: QrErrorCorrectLevel.Q,
+                    decoration: const PrettyQrDecoration(
+                      shape: PrettyQrShape.custom(
+                        PrettyQrSquaresSymbol(),
+                        finderPattern: PrettyQrSquaresSymbol(),
+                        alignmentPatterns: PrettyQrSquaresSymbol(),
+                      ),
+                      background: Colors.white,
+                      quietZone: PrettyQrQuietZone.pixels(4),
+                      image: PrettyQrDecorationImage(
+                        image: AssetImage("lib/images/sidapt.png"),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            Text(_infoEtiqueta),
           ],
         ),
       ),
