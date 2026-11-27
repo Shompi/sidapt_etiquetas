@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:pretty_qr_code/pretty_qr_code.dart';
+import 'package:sidapt_etiquetas/features/location_form.dart';
 
 void main() {
   runApp(const MyApp());
@@ -29,7 +29,10 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple, brightness: Brightness.dark),
+        colorScheme: .fromSeed(
+          seedColor: Colors.deepPurple,
+          brightness: Brightness.dark,
+        ),
       ),
       home: const MyHomePage(title: 'Etiquetas'),
     );
@@ -55,26 +58,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  String _infoEtiqueta = "0000;0000;0000";
-  String _idPasillo = "B000000A";
-  final double _qrMaxSize = 250.0;
-
-  void createQrPasillo(String id) {
-    setState(() {
-      _idPasillo = id;
-    });
-  }
-
-  void createVoucher({
-    String? itemCode,
-    String? itemExpiryDate,
-    String? itemLote,
-  }) {
-    print(_infoEtiqueta);
-    setState(() {
-      _infoEtiqueta = "$itemCode;$itemExpiryDate;$itemLote";
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -95,80 +78,12 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
       ),
       body: Center(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
+        child: Column(
           children: [
-            Column(
-              children: [
-                Text(
-                  "QR Úbicación",
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                ),
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: _qrMaxSize,
-                    maxHeight: _qrMaxSize,
-                  ),
-                  child: PrettyQrView.data(
-                    key: ValueKey(_infoEtiqueta),
-                    data: _infoEtiqueta,
-                    errorCorrectLevel: QrErrorCorrectLevel.Q,
-                    decoration: const PrettyQrDecoration(
-                      background: Colors.white,
-                      shape: PrettyQrShape.custom(
-                        PrettyQrSquaresSymbol(),
-                        finderPattern: PrettyQrSquaresSymbol(),
-                        alignmentPatterns: PrettyQrSquaresSymbol(),
-                      ),
-                      quietZone: PrettyQrQuietZone.pixels(4),
-                      image: PrettyQrDecorationImage(
-                        image: AssetImage("lib/images/sidapt.png"),
-                      ),
-                    ),
-                  ),
-                ),
-                Text(
-                  "QR Artículo",
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                ),
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: _qrMaxSize,
-                    maxHeight: _qrMaxSize,
-                  ),
-                  child: PrettyQrView.data(
-                    key: ValueKey(_infoEtiqueta),
-                    data: _infoEtiqueta,
-                    errorCorrectLevel: QrErrorCorrectLevel.Q,
-                    decoration: const PrettyQrDecoration(
-                      shape: PrettyQrShape.custom(
-                        PrettyQrSquaresSymbol(),
-                        finderPattern: PrettyQrSquaresSymbol(),
-                        alignmentPatterns: PrettyQrSquaresSymbol(),
-                      ),
-                      background: Colors.white,
-                      quietZone: PrettyQrQuietZone.pixels(4),
-                      image: PrettyQrDecorationImage(
-                        image: AssetImage("lib/images/sidapt.png"),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            LocationForm()
           ],
         ),
       ),
     );
-  }
-}
-
-class SidePanel extends StatelessWidget {
-  const SidePanel({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container();
   }
 }
