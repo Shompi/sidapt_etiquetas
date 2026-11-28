@@ -14,6 +14,7 @@ class _LocationFormState extends State<LocationForm> {
     return Padding(
       padding: .all(16),
       child: Column(
+
         children: [
           Row(
             children: [
@@ -22,10 +23,14 @@ class _LocationFormState extends State<LocationForm> {
                 child: Padding(
                   padding: .all(12),
                   child: Wrap(
+                    alignment: WrapAlignment.start,
                     children: [
-                      TextFormField(
-                        decoration: const InputDecoration(
-                          labelText: 'Enter your username',
+                      SizedBox(
+                        width: 500,
+                        child: TextFormField(
+                          decoration: const InputDecoration(
+                            labelText: 'Enter your username',
+                          ),
                         ),
                       ),
                     ],

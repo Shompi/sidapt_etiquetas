@@ -19,10 +19,7 @@ class _QrCodeGeneratorState extends State<QrCodeGenerator> {
   void initState() {
     super.initState();
 
-    
-    
     final qrCode = QrCode(8, QrErrorCorrectLevel.Q)..addData("000000");
-
     qrImage = QrImage(qrCode);
   }
 
