@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:sidapt_etiquetas/features/qr_code.dart';
 
 class MyCustomFormWithQr extends StatefulWidget {
