@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sidapt_etiquetas/features/location_form.dart';
+import 'package:sidapt_etiquetas/features/form_widget.dart';
 
 void main() {
   runApp(const MyApp());
@@ -49,8 +49,11 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       body: Center(
         child: Column(
+          spacing: 32,
+          crossAxisAlignment: .center,
+          mainAxisAlignment: .spaceEvenly,
           children: [
-            LocationForm()
+            MyCustomFormWithQr(),
           ],
         ),
       ),
