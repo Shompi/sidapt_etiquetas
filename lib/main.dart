@@ -28,6 +28,7 @@ class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
   final String title;
+  final String version = "1.0.0";
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -45,7 +46,9 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
+        title: Text("${widget.title} - ${widget.version}", style: TextStyle(
+          fontWeight: .bold
+        ),),
       ),
       body: Center(
         child: Column(
