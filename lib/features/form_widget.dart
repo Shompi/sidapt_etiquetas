@@ -9,18 +9,18 @@ class MyCustomFormWithQr extends StatefulWidget {
 }
 
 class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
-  String qrData = "0000-0000-0000";
-  TextEditingController textController = TextEditingController();
+  String _qrData = "0000-0000-0000";
+  final TextEditingController _textController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    textController.text = qrData;
+    _textController.text = _qrData;
   }
 
   void logFormChange(String d) {
     setState(() {
-      qrData = d;
+      _qrData = d;
     });
   }
 
@@ -33,7 +33,7 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
         mainAxisAlignment: .spaceBetween,
         spacing: 64,
         children: [
-          QrCodeGenerator(data: qrData, size: 300),
+          QrCodeGenerator(data: _qrData, size: 300),
           Form(
             child: Padding(
               padding: .directional(start: 32),
@@ -42,7 +42,7 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
                 child: TextFormField(
                   onChanged: logFormChange,
                   textCapitalization: TextCapitalization.characters,
-                  controller: textController,
+                  controller: _textController,
                   style: TextStyle(fontSize: 28),
                   decoration: const InputDecoration(labelText: 'DATA'),
                 ),
