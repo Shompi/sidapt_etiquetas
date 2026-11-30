@@ -51,14 +51,7 @@ class _MyHomePageState extends State<MyHomePage> {
         ),),
       ),
       body: Center(
-        child: Column(
-          spacing: 32,
-          crossAxisAlignment: .center,
-          mainAxisAlignment: .spaceEvenly,
-          children: [
-            MyCustomFormWithQr(),
-          ],
-        ),
+        child: MyCustomFormWithQr(),
       ),
     );
   }

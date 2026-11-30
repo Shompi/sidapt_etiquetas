@@ -20,7 +20,7 @@ class _QrCodeGeneratorState extends State<QrCodeGenerator> {
       child: PrettyQrView.data(
         key: ValueKey(widget.data),
         data: widget.data,
-        errorCorrectLevel: QrErrorCorrectLevel.M,
+        errorCorrectLevel: QrErrorCorrectLevel.H,
         decoration: const PrettyQrDecoration(
           background: Colors.white,
           quietZone: PrettyQrModulesQuietZone(4),

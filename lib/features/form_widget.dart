@@ -27,31 +27,27 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: .all(16),
+      padding: .directional(top: 12, bottom: 32),
       child: Column(
+        crossAxisAlignment: .center,
+        mainAxisAlignment: .spaceBetween,
+        spacing: 64,
         children: [
-          Column(
-            crossAxisAlignment: .center,
-            mainAxisAlignment: .center,
-            spacing: 64,
-            children: [
-              QrCodeGenerator(data: qrData, size: 300),
-              Form(
-                child: Padding(
-                  padding: .directional(start: 32),
-                  child: SizedBox(
-                    width: 600,
-                    child: TextFormField(
-                      onChanged: logFormChange,
-                      textCapitalization: TextCapitalization.characters,
-                      controller: textController,
-                      style: TextStyle(fontSize: 28),
-                      decoration: const InputDecoration(labelText: 'DATA'),
-                    ),
-                  ),
+          QrCodeGenerator(data: qrData, size: 300),
+          Form(
+            child: Padding(
+              padding: .directional(start: 32),
+              child: SizedBox(
+                width: 600,
+                child: TextFormField(
+                  onChanged: logFormChange,
+                  textCapitalization: TextCapitalization.characters,
+                  controller: textController,
+                  style: TextStyle(fontSize: 28),
+                  decoration: const InputDecoration(labelText: 'DATA'),
                 ),
               ),
-            ],
+            ),
           ),
         ],
       ),
