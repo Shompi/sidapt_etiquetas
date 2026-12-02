@@ -33,7 +33,15 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
         mainAxisAlignment: .spaceBetween,
         spacing: 64,
         children: [
-          QrCodeGenerator(data: _qrData, size: 300),
+          Row(
+            crossAxisAlignment: .center,
+            mainAxisAlignment: .center,
+            children: [
+              Icon(Icons.arrow_right, size: 200),
+              QrCodeGenerator(data: _qrData, size: 300),
+              Icon(Icons.arrow_left, size: 200),
+            ],
+          ),
           Form(
             child: Padding(
               padding: .directional(start: 32),

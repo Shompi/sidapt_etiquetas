@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       theme: ThemeData(
         colorScheme: .fromSeed(
-          seedColor: Colors.deepPurple,
+          seedColor: Colors.lightBlue,
           brightness: Brightness.dark,
         ),
       ),
@@ -28,7 +28,7 @@ class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
   final String title;
-  final String version = "1.0.0";
+  final String version = "1.0.1";
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -39,6 +39,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      
       appBar: AppBar(
         // TRY THIS: Try changing the color here to a specific color (to
         // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
