@@ -28,7 +28,7 @@ class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
   final String title;
-  final String version = "1.0.1";
+  final String version = "1.0.2";
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();

@@ -9,7 +9,7 @@ class MyCustomFormWithQr extends StatefulWidget {
 }
 
 class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
-  String _qrData = "0000-0000-0000";
+  String _qrData = "";
   final TextEditingController _textController = TextEditingController();
 
   @override
@@ -27,7 +27,7 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: .directional(top: 12, bottom: 32),
+      padding: .directional(top: 32, bottom: 32),
       child: Column(
         crossAxisAlignment: .center,
         mainAxisAlignment: .spaceBetween,
@@ -52,7 +52,10 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
                   textCapitalization: TextCapitalization.characters,
                   controller: _textController,
                   style: TextStyle(fontSize: 28),
-                  decoration: const InputDecoration(labelText: 'DATA'),
+                  decoration: const InputDecoration(
+                    hintText: "DES1234;01/01/2027;ABCD1234",
+                    hintStyle: TextStyle(color: Color.fromARGB(200, 100, 100, 100))
+                  ),
                 ),
               ),
             ),
