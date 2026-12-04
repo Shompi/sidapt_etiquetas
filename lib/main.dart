@@ -13,6 +13,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
+
       theme: ThemeData(
         colorScheme: .fromSeed(
           seedColor: Colors.lightBlue,
@@ -39,7 +40,6 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       appBar: AppBar(
         // TRY THIS: Try changing the color here to a specific color (to
         // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
@@ -50,6 +50,18 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text("${widget.title} - ${widget.version}", style: TextStyle(
           fontWeight: .bold
         ),),
+      ),
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            ListTile(
+              title: Text("QR"),
+            ),
+            ListTile(
+              title: Text("Picking"),
+            )
+          ],
+        ),
       ),
       body: Center(
         child: MyCustomFormWithQr(),
