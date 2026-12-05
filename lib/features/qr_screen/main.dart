@@ -65,48 +65,6 @@ class _MyCustomFormWithQrState extends State<MyCustomFormWithQr> {
                   ),
                 ),
               ),
-              FilledButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).clearMaterialBanners();
-
-                  ScaffoldMessenger.of(context).showMaterialBanner(
-                    MaterialBanner(
-                      content: Text(
-                        "Código Guardado.",
-                        style: TextStyle(fontWeight: .bold, fontSize: 24),
-                      ),
-                      actions: <Widget>[
-                        MaterialButton(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          child: Text(
-                            "OK!",
-                            style: TextStyle(fontWeight: .bold, fontSize: 16),
-                          ),
-                          onPressed: () {
-                            ScaffoldMessenger.of(context)
-                                .hideCurrentMaterialBanner();
-                          },
-                        ),
-                      ],
-                    ),
-                  );
-                },
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Row(
-                    mainAxisSize: .min,
-                    spacing: 8,
-                    children: [
-                      Icon(Icons.save_alt, size: 32),
-                      Text(
-                        "Guardar",
-                        textAlign: .center,
-                        style: TextStyle(fontSize: 32),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
             ],
           ),
         ],

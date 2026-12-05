@@ -41,17 +41,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   int _selectedIndex = 0;
   String _appBarTitle = _appBarTitles[0];
-  void _updateIndex(int idx) {
-    // print("Updating selected index to $idx");
-    setState(() {
-      _selectedIndex = idx;
-      _appBarTitle = _appBarTitles[idx];
-    });
-    // print("Index updated to $_selectedIndex");
-  }
-
   // Pages
-  static const List<Widget> _screens = <Widget>[
+  static const List<Widget> _screensList = <Widget>[
     MyCustomFormWithQr(),
     PickingScreen(),
   ];
@@ -78,6 +69,15 @@ class _MyHomePageState extends State<MyHomePage> {
     ),
   );
 
+  void _updateDrawerSelectedIndex(int idx) {
+    // print("Updating selected index to $idx");
+    setState(() {
+      _selectedIndex = idx;
+      _appBarTitle = _appBarTitles[idx];
+    });
+    // print("Index updated to $_selectedIndex");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -101,7 +101,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 textAlign: .start,
                 style: TextStyle(fontWeight: .bold, fontSize: 20),
               ),
-              onTap: () => _updateIndex(0),
+              onTap: () => _updateDrawerSelectedIndex(0),
             ),
             ListTile(
               leading: Icon(Icons.list_alt, size: 32),
@@ -110,12 +110,12 @@ class _MyHomePageState extends State<MyHomePage> {
                 textAlign: .start,
                 style: TextStyle(fontWeight: .bold, fontSize: 20),
               ),
-              onTap: () => _updateIndex(1),
+              onTap: () => _updateDrawerSelectedIndex(1),
             ),
           ],
         ),
       ),
-      body: Center(child: _screens[_selectedIndex]),
+      body: Center(child: _screensList[_selectedIndex]),
     );
   }
 }
