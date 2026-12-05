@@ -36,7 +36,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,25 +46,31 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
-        title: Text("${widget.title} - ${widget.version}", style: TextStyle(
-          fontWeight: .bold
-        ),),
+        title: Text(
+          "${widget.title} - ${widget.version}",
+          style: TextStyle(fontWeight: .bold),
+        ),
       ),
       drawer: Drawer(
         child: ListView(
+          padding: EdgeInsets.zero,
           children: [
-            ListTile(
-              title: Text("QR"),
+            const DrawerHeader(
+              child: Row(
+                mainAxisAlignment: .center,
+                spacing: 8,
+                children: [
+                  Image(image: AssetImage("./lib/images/logo.png"), height: 64,),
+                  Text("Menú"),
+                ],
+              ),
             ),
-            ListTile(
-              title: Text("Picking"),
-            )
+            ListTile(title: Text("QR")),
+            ListTile(title: Text("Picking")),
           ],
         ),
       ),
-      body: Center(
-        child: MyCustomFormWithQr(),
-      ),
+      body: Center(child: MyCustomFormWithQr()),
     );
   }
 }
