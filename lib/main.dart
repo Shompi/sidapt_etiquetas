@@ -21,31 +21,33 @@ class MyApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      home: const MyHomePage(title: 'Etiquetas'),
+      home: const MyHomePage(),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
-  final String version = "1.0.2";
+  const MyHomePage({super.key});
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _selectedIndex = 0;
+  static final List<String> _appBarTitles = <String>[
+    "Generador de QR",
+    "Módulo de Picking",
+  ];
 
+  int _selectedIndex = 0;
+  String _appBarTitle = _appBarTitles[0];
   void _updateIndex(int idx) {
-    print("Updating selected index to $idx");
+    // print("Updating selected index to $idx");
     setState(() {
       _selectedIndex = idx;
+      _appBarTitle = _appBarTitles[idx];
     });
-
-    print("Index updated to $_selectedIndex");
+    // print("Index updated to $_selectedIndex");
   }
 
   // Pages
@@ -86,10 +88,7 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
-        title: Text(
-          "${widget.title} - ${widget.version}",
-          style: TextStyle(fontWeight: .bold),
-        ),
+        title: Text(_appBarTitle, style: TextStyle(fontWeight: .bold)),
       ),
       drawer: Drawer(
         child: ListView(
