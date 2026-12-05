@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sidapt_etiquetas/features/picking_screen/main.dart';
-import 'package:sidapt_etiquetas/features/qr_screen/form_widget.dart';
+import 'package:sidapt_etiquetas/features/qr_screen/main.dart';
 
 void main() {
   runApp(const MyApp());
