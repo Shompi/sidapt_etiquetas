@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sidapt_etiquetas/features/form_widget.dart';
+import 'package:sidapt_etiquetas/features/picking_screen/main.dart';
+import 'package:sidapt_etiquetas/features/qr_screen/form_widget.dart';
 
 void main() {
   runApp(const MyApp());
@@ -36,6 +37,45 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  int _selectedIndex = 0;
+
+  void _updateIndex(int idx) {
+    print("Updating selected index to $idx");
+    setState(() {
+      _selectedIndex = idx;
+    });
+
+    print("Index updated to $_selectedIndex");
+  }
+
+  // Pages
+  static const List<Widget> _screens = <Widget>[
+    MyCustomFormWithQr(),
+    PickingScreen(),
+  ];
+
+  static const DrawerHeader sidaptDrawerHeader = DrawerHeader(
+    padding: .all(0),
+    decoration: BoxDecoration(
+      border: Border(bottom: BorderSide(color: Colors.blueAccent)),
+    ),
+    child: Row(
+      spacing: 32,
+      mainAxisAlignment: .center,
+      children: [
+        SizedBox(
+          height: 80,
+          child: Image(image: AssetImage("./lib/images/logo.png")),
+        ),
+        Text(
+          "Menú",
+          textAlign: .center,
+          style: TextStyle(fontWeight: .bold, fontSize: 32),
+        ),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,24 +93,30 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       drawer: Drawer(
         child: ListView(
-          padding: EdgeInsets.zero,
           children: [
-            const DrawerHeader(
-              child: Row(
-                mainAxisAlignment: .center,
-                spacing: 8,
-                children: [
-                  Image(image: AssetImage("./lib/images/logo.png"), height: 64,),
-                  Text("Menú"),
-                ],
+            sidaptDrawerHeader,
+            ListTile(
+              leading: Icon(Icons.qr_code, size: 32),
+              title: Text(
+                "Generador de QR",
+                textAlign: .start,
+                style: TextStyle(fontWeight: .bold, fontSize: 20),
               ),
+              onTap: () => _updateIndex(0),
             ),
-            ListTile(title: Text("QR")),
-            ListTile(title: Text("Picking")),
+            ListTile(
+              leading: Icon(Icons.list_alt, size: 32),
+              title: Text(
+                "Revisión de Picking",
+                textAlign: .start,
+                style: TextStyle(fontWeight: .bold, fontSize: 20),
+              ),
+              onTap: () => _updateIndex(1),
+            ),
           ],
         ),
       ),
-      body: Center(child: MyCustomFormWithQr()),
+      body: Center(child: _screens[_selectedIndex]),
     );
   }
 }
