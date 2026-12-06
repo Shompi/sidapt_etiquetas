@@ -107,7 +107,10 @@ class _PickingScreenState extends State<PickingScreen> {
         padding: EdgeInsets.only(right: 16),
         controller: _pickingInfoScrollController,
         itemCount: _items!.length,
-        separatorBuilder: (context, index) => Divider(color: Colors.blueGrey),
+        separatorBuilder: (context, index) => Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Divider(color: Colors.blueGrey),
+        ),
         itemBuilder: (context, i) {
           final item = _items![i];
 
@@ -117,17 +120,22 @@ class _PickingScreenState extends State<PickingScreen> {
                 "${i + 1} - ${item.descripcion}",
                 style: TextStyle(fontWeight: .bold, fontSize: 20),
               ),
-              subtitle: SelectableText(
-                item.codigo,
-                style: TextStyle(
-                  fontWeight: .bold,
-                  fontSize: 16,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+              subtitle: Row(
+                mainAxisSize: .min,
+                children: [
+                  SelectableText(
+                    item.codigo,
+                    style: TextStyle(
+                      fontWeight: .bold,
+                      fontSize: 16,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                ],
               ),
               trailing: Row(
                 mainAxisSize: .min,
-                mainAxisAlignment: .spaceAround,
+                mainAxisAlignment: .spaceBetween,
                 spacing: 12,
                 children: [
                   Text(
@@ -142,7 +150,7 @@ class _PickingScreenState extends State<PickingScreen> {
                 ],
               ),
               onTap: () {
-                print("Tapped row $i");
+                // print("Tapped row $i");
               },
             ),
           );
@@ -162,10 +170,11 @@ class _PickingScreenState extends State<PickingScreen> {
           right: 50,
         ),
         child: Column(
-          spacing: 16,
+          spacing: 32,
           children: [
             Row(
               mainAxisAlignment: .spaceBetween,
+              crossAxisAlignment: .start,
               children: [
                 Row(
                   spacing: 20,
@@ -195,15 +204,14 @@ class _PickingScreenState extends State<PickingScreen> {
                   ],
                 ),
                 Column(
-                  spacing: 0,
-                  crossAxisAlignment: .start,
                   children: [
-                    Text(
-                      _items?[0].responsable ?? "",
-                      style: TextStyle(fontSize: 48, fontWeight: .bold),
-                    ),
+                    if (_items != null)
+                      Text(
+                        _items?[0].responsable ?? "",
+                        style: TextStyle(fontSize: 48, fontWeight: .bold),
+                      ),
                     SelectableText(
-                      "Picking N° ${_items?[0].listaPicking ?? "-"}",
+                      "PICKING ${_items?[0].listaPicking ?? "-"}",
                       selectionColor: Colors.blueGrey.shade800,
                       style: TextStyle(
                         fontWeight: .bold,
