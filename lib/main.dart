@@ -101,7 +101,10 @@ class _MyHomePageState extends State<MyHomePage> {
                 textAlign: .start,
                 style: TextStyle(fontWeight: .bold, fontSize: 20),
               ),
-              onTap: () => _updateDrawerSelectedIndex(0),
+              onTap: () {
+                _updateDrawerSelectedIndex(0);
+                Navigator.pop(context);
+              },
             ),
             ListTile(
               leading: Icon(Icons.list_alt, size: 32),
@@ -110,7 +113,10 @@ class _MyHomePageState extends State<MyHomePage> {
                 textAlign: .start,
                 style: TextStyle(fontWeight: .bold, fontSize: 20),
               ),
-              onTap: () => _updateDrawerSelectedIndex(1),
+              onTap: () {
+                _updateDrawerSelectedIndex(1);
+                Navigator.pop(context);
+              }
             ),
           ],
         ),

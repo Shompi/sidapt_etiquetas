@@ -41,20 +41,20 @@ class ApiPicking {
   });
 
   factory ApiPicking.fromJson(Map<String, dynamic> json) => ApiPicking(
-        listaPicking: json['ListaPicking'] as int,
-        responsable: json['Responsable'] as String,
-        fechaPicking: json['FechaPicking'] as String,
-        codigoCliente: json['CodigoCliente'] as String,
-        cliente: json['Cliente'] as String,
-        oc: json['OC'] as String,
-        codigo: json['Codigo'] as String,
-        descripcion: json['Descripcion'] as String,
-        bodega: json['Bodega'] as String,
-        precioPromedio: json['PrecioPromedio'] as num,
-        cantidadTotal: json['CantidadTotal'] as num,
-        liberado: json['Liberado'] as num,
-        pickeado: json['Pickeado'] as num,
-      );
+    listaPicking: json['ListaPicking'] as int,
+    responsable: json['Responsable'] as String,
+    fechaPicking: json['FechaPicking'] as String,
+    codigoCliente: json['CodigoCliente'] as String,
+    cliente: json['Cliente'] as String,
+    oc: json['OC'] as String,
+    codigo: json['Codigo'] as String,
+    descripcion: json['Descripcion'] as String,
+    bodega: json['Bodega'] as String,
+    precioPromedio: json['PrecioPromedio'] as num,
+    cantidadTotal: json['CantidadTotal'] as num,
+    liberado: json['Liberado'] as num,
+    pickeado: json['Pickeado'] as num,
+  );
 }
 
 class SidaptApi {
@@ -66,6 +66,11 @@ class SidaptApi {
       'Basic ${base64Encode(utf8.encode('$_username:$_password'))}';
 
   static Future<List<ApiPicking>?> getListaDePicking(int picking) async {
+    assert(
+      _username.isNotEmpty && _password.isNotEmpty,
+      'Faltan API_USERNAME / API_PASSWORD. Ejecuta con --dart-define-from-file=env.json',
+    );
+
     final response = await http.get(
       Uri.parse('$_baseUrl$picking'),
       headers: {'Authorization': _authHeader},

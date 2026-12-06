@@ -1,5 +1,6 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sidapt_etiquetas/features/picking_screen/api_helper.dart';
 
 class PickingScreen extends StatefulWidget {
   const new({super.key});
@@ -9,21 +10,216 @@ class PickingScreen extends StatefulWidget {
 }
 
 class _PickingScreenState extends State<PickingScreen> {
+  bool _loading = false;
+  String? _error;
+  List<ApiPicking>? _items;
+
+  final ScrollController _pickingInfoScrollController = ScrollController();
+  final TextEditingController _pickingSearchTextController =
+      TextEditingController();
+
+  Future<void> _getPickingInformation(String picking) async {
+    final int? pickingId = int.tryParse(picking);
+
+    if (pickingId == null) {
+      setState(
+        () => _error = "Error al intentar convertir el número de picking.",
+      );
+      return;
+    }
+
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+
+    try {
+      final result = await SidaptApi.getListaDePicking(pickingId);
+
+      if (!mounted) return;
+
+      setState(() {
+        _items = result;
+        _error = result == null
+            ? "No se pudo cargar los datos del picking $pickingId"
+            : null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = "Error de conexión $e");
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    _pickingInfoScrollController.dispose();
+    _pickingSearchTextController.dispose();
+    super.dispose();
+  }
+
+  Widget _buildBody() {
+    if (_loading) return const Center(child: CircularProgressIndicator());
+
+    if (_error != null) {
+      return Center(
+        child: Text(
+          _error!,
+          style: TextStyle(
+            fontSize: 64,
+            fontWeight: .bold,
+            color: Colors.blueGrey,
+          ),
+        ),
+      );
+    }
+
+    if (_items == null) {
+      return const Center(
+        child: Text(
+          "Comienza buscando un Picking...",
+          style: TextStyle(
+            fontWeight: .bold,
+            fontSize: 64,
+            color: Colors.blueGrey,
+          ),
+        ),
+      );
+    }
+
+    if (_items!.isEmpty) {
+      return const Center(
+        child: Text(
+          "La API no devolvió resultados.",
+          style: TextStyle(
+            fontWeight: .bold,
+            fontSize: 64,
+            color: Colors.blueGrey,
+          ),
+        ),
+      );
+    }
+
+    return Scrollbar(
+      controller: _pickingInfoScrollController,
+      child: ListView.separated(
+        padding: EdgeInsets.only(right: 16),
+        controller: _pickingInfoScrollController,
+        itemCount: _items!.length,
+        separatorBuilder: (context, index) => Divider(color: Colors.blueGrey),
+        itemBuilder: (context, i) {
+          final item = _items![i];
+
+          return Card(
+            child: ListTile(
+              title: Text(
+                "${i + 1} - ${item.descripcion}",
+                style: TextStyle(fontWeight: .bold, fontSize: 20),
+              ),
+              subtitle: SelectableText(
+                item.codigo,
+                style: TextStyle(
+                  fontWeight: .bold,
+                  fontSize: 16,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              trailing: Row(
+                mainAxisSize: .min,
+                mainAxisAlignment: .spaceAround,
+                spacing: 12,
+                children: [
+                  Text(
+                    "P: ${item.pickeado}",
+                    style: TextStyle(fontWeight: .normal, fontSize: 24),
+                  ),
+                  VerticalDivider(),
+                  Text(
+                    "T: ${item.cantidadTotal}",
+                    style: TextStyle(fontWeight: .normal, fontSize: 24),
+                  ),
+                ],
+              ),
+              onTap: () {
+                print("Tapped row $i");
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-
-    return const Center(
-      child: Padding(padding: .all(32), child: Column(
-        children: [
-          Text(
-            "Picking Screen",
-            style: TextStyle(
-              fontSize: 64,
-            )
-          )
-        ],
-      ),),
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.only(
+          bottom: 16,
+          top: 48,
+          left: 50,
+          right: 50,
+        ),
+        child: Column(
+          spacing: 16,
+          children: [
+            Row(
+              mainAxisAlignment: .spaceBetween,
+              children: [
+                Row(
+                  spacing: 20,
+                  children: [
+                    Icon(Icons.search, size: 32),
+                    SizedBox(
+                      width: 250,
+                      child: TextField(
+                        controller: _pickingSearchTextController,
+                        maxLength: 10,
+                        style: TextStyle(fontWeight: .bold, fontSize: 24),
+                        onSubmitted: (value) => _getPickingInformation(value),
+                        keyboardType: .numberWithOptions(
+                          decimal: false,
+                          password: false,
+                          signed: false,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: "N° de Picking",
+                          hintStyle: TextStyle(color: Colors.blueGrey),
+                        ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                Column(
+                  spacing: 0,
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text(
+                      _items?[0].responsable ?? "",
+                      style: TextStyle(fontSize: 48, fontWeight: .bold),
+                    ),
+                    SelectableText(
+                      "Picking N° ${_items?[0].listaPicking ?? "-"}",
+                      selectionColor: Colors.blueGrey.shade800,
+                      style: TextStyle(
+                        fontWeight: .bold,
+                        fontSize: 24,
+                        color: Colors.blueGrey,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Expanded(child: _buildBody()),
+          ],
+        ),
+      ),
     );
   }
 }
