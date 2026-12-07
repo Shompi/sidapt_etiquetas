@@ -103,55 +103,77 @@ class _PickingScreenState extends State<PickingScreen> {
 
     return Scrollbar(
       controller: _pickingInfoScrollController,
-      child: ListView.separated(
+      child: ListView.builder(
         padding: EdgeInsets.only(right: 16),
         controller: _pickingInfoScrollController,
         itemCount: _items!.length,
-        separatorBuilder: (context, index) => Padding(
+      /*separatorBuilder: (context, index) => Padding(
           padding: const EdgeInsets.all(8.0),
           child: Divider(color: Colors.blueGrey),
-        ),
+        ), */
         itemBuilder: (context, i) {
           final item = _items![i];
 
           return Card(
-            child: ListTile(
-              title: Text(
-                "${i + 1} - ${item.descripcion}",
-                style: TextStyle(fontWeight: .bold, fontSize: 20),
+            borderOnForeground: true,
+            clipBehavior: .hardEdge,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.only(
+                topRight: Radius.circular(20.0),
+                bottomRight: Radius.circular(20.0),
               ),
-              subtitle: Row(
-                mainAxisSize: .min,
-                children: [
-                  SelectableText(
-                    item.codigo,
-                    style: TextStyle(
-                      fontWeight: .bold,
-                      fontSize: 16,
-                      color: Theme.of(context).colorScheme.primary,
+            ),
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  left: BorderSide(
+                    color: i % 2 == 0 ? Colors.blue : Colors.green,
+                    width: 10,
+                  ),
+                ),
+              ),
+              child: ListTile(
+                contentPadding: .symmetric(horizontal: 24, vertical: 12),
+                tileColor: i % 2 == 0
+                    ? const Color.fromARGB(31, 33, 149, 243)
+                    : const Color.fromARGB(31, 76, 175, 79),
+                title: Text(
+                  "${i + 1} - ${item.descripcion}",
+                  style: TextStyle(fontWeight: .bold, fontSize: 20),
+                ),
+                subtitle: Row(
+                  mainAxisSize: .min,
+                  children: [
+                    SelectableText(
+                      item.codigo,
+                      style: TextStyle(
+                        fontWeight: .bold,
+                        fontSize: 16,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
+                trailing: Row(
+                  mainAxisSize: .min,
+                  mainAxisAlignment: .spaceBetween,
+                  spacing: 12,
+                  children: [
+                    Text(
+                      "P: ${item.pickeado}",
+                      style: TextStyle(fontWeight: .normal, fontSize: 24),
+                    ),
+                    VerticalDivider(),
+                    Text(
+                      "T: ${item.cantidadTotal}",
+                      style: TextStyle(fontWeight: .normal, fontSize: 24),
+                    ),
+                  ],
+                ),
+                onTap: () {
+                  // print("Tapped row $i");
+                },
               ),
-              trailing: Row(
-                mainAxisSize: .min,
-                mainAxisAlignment: .spaceBetween,
-                spacing: 12,
-                children: [
-                  Text(
-                    "P: ${item.pickeado}",
-                    style: TextStyle(fontWeight: .normal, fontSize: 24),
-                  ),
-                  VerticalDivider(),
-                  Text(
-                    "T: ${item.cantidadTotal}",
-                    style: TextStyle(fontWeight: .normal, fontSize: 24),
-                  ),
-                ],
-              ),
-              onTap: () {
-                // print("Tapped row $i");
-              },
             ),
           );
         },
