@@ -20,6 +20,8 @@ class _PickingScreenState extends State<PickingScreen> {
   final ScrollController _pickingInfoScrollController = ScrollController();
   final TextEditingController _pickingSearchTextController = TextEditingController();
 
+  
+
   Future<void> _getPickingInformation(String picking) async {
     final int? pickingId = int.tryParse(picking);
 
@@ -174,14 +176,16 @@ class _PickingScreenState extends State<PickingScreen> {
                           ),
                         ],
                       ),
-                      onTap: () {},
+                      onTap: () {
+                        showDialog(context: context, builder: (a) => PickingErrorForm(
+                          code: item.codigo,
+                          description: item.descripcion,
+                        ));
+                      },
                     ),
                   ),
                 ),
               ),
-              Checkbox(value: false, onChanged: (value) {
-                log("Valor del checkbox $i recibido: $value");
-              }),
             ],
           );
         },
