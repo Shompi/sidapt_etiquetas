@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sidapt_etiquetas/features/picking_screen/api_helper.dart';
@@ -18,9 +16,8 @@ class _PickingScreenState extends State<PickingScreen> {
   List<ApiPicking>? _items;
 
   final ScrollController _pickingInfoScrollController = ScrollController();
-  final TextEditingController _pickingSearchTextController = TextEditingController();
-
-  
+  final TextEditingController _pickingSearchTextController =
+      TextEditingController();
 
   Future<void> _getPickingInformation(String picking) async {
     final int? pickingId = int.tryParse(picking);
@@ -146,17 +143,39 @@ class _PickingScreenState extends State<PickingScreen> {
                       tileColor: i % 2 == 0
                           ? const Color.fromARGB(31, 33, 149, 243)
                           : const Color.fromARGB(31, 76, 175, 79),
-                      title: Text(
-                        "${i + 1} - ${item.descripcion}",
-                        style: TextStyle(fontWeight: .bold, fontSize: 20),
-                      ),
-                      subtitle: Row(
-                        mainAxisSize: .min,
-                        spacing: 16,
+                      title: Row(
+                        spacing: 8,
                         children: [
-                          SelectableText(
-                            item.codigo,
-                            style: TextStyle(fontWeight: .bold, fontSize: 16),
+                          Text(
+                            (i + 1).toString(),
+                            style: TextStyle(fontSize: 32),
+                          ),
+                          VerticalDivider(),
+                          Flexible(
+                            child: Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: RichText(
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: item.codigo,
+                                      style: TextStyle(
+                                        fontSize: 20,
+                                        color: Colors.blueGrey,
+                                      ),
+                                    ),
+                                    TextSpan(text: " - "),
+                                    TextSpan(
+                                      text: item.descripcion,
+                                      style: TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: .bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -177,10 +196,13 @@ class _PickingScreenState extends State<PickingScreen> {
                         ],
                       ),
                       onTap: () {
-                        showDialog(context: context, builder: (a) => PickingErrorForm(
-                          code: item.codigo,
-                          description: item.descripcion,
-                        ));
+                        showDialog(
+                          context: context,
+                          builder: (a) => PickingErrorForm(
+                            code: item.codigo,
+                            description: item.descripcion,
+                          ),
+                        );
                       },
                     ),
                   ),
