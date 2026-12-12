@@ -1,10 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'dart:developer';
 
 enum PickingErrorEnum(final int value, final String description) {
   cantidad(0, "Error de Cantidad"),
   producto(1, "Producto Equivocado"),
   vencido(2, "Producto Caducado presente en Picking"),
+}
+
+enum RadioGroupPickingErrorValues(final int value) {
+  faltan(0),
+  sobran(1)
 }
 
 class PickingErrorForm extends StatefulWidget {
@@ -22,14 +28,13 @@ class PickingErrorForm extends StatefulWidget {
 }
 
 class _PickingErrorFormState extends State<PickingErrorForm> {
-  int? _selectedDropdownOption;
+  PickingErrorEnum? _selectedErrorType;
+  int? _selectedQuantityRadioGroupValue;
 
   void _submitPickingError() {
-
-    if (_selectedDropdownOption == null) {
-      return log("Selected option in Dropdown $_selectedDropdownOption");
+    if (_selectedErrorType == null) {
+      return log("Selected option in Dropdown $_selectedErrorType");
     }
-
   }
 
   @override
@@ -40,6 +45,7 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 64),
           child: Column(
+            mainAxisAlignment: .spaceEvenly,
             children: [
               DropdownButtonFormField(
                 enabled: true,
@@ -53,8 +59,33 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                     )
                     .toList(),
                 onChanged: (value) => setState(() {
-                  _selectedDropdownOption = value;
+                  _selectedErrorType =;
                 }),
+              ),
+              if (_selectedErrorType == PickingErrorEnum.cantidad.value)
+                RadioGroup<int>(
+                  onChanged: (value) {
+                    setState(() {
+                      _selectedQuantityRadioGroupValue = value;
+                    });
+                  },
+                  child: Row(
+                    children: [
+                      ListTile(
+                        title: Text("Faltan"),
+                        leading: Radio(value: RadioGroupPickingErrorValues.faltan),
+                      ),
+                      ListTile(
+                        title: Text("Sobran"),
+                        leading: Radio(value: RadioGroupPickingErrorValues.sobran),
+                      )
+                    ],
+                  ),
+                ),
+              TextFormField(
+                maxLength: 128,
+                textAlign: .start,
+                textAlignVertical: .top,
               ),
             ],
           ),
