@@ -141,16 +141,19 @@ class _PickingScreenState extends State<PickingScreen> {
                     child: ListTile(
                       contentPadding: .symmetric(horizontal: 24),
                       tileColor: i % 2 == 0
-                          ? const Color.fromARGB(31, 33, 149, 243)
-                          : const Color.fromARGB(31, 76, 175, 79),
+                          ? const Color.fromARGB(17, 33, 149, 243)
+                          : const Color.fromARGB(17, 76, 175, 79),
                       title: Row(
-                        spacing: 8,
+                        spacing: 0,
                         children: [
-                          Text(
-                            (i + 1).toString(),
-                            style: TextStyle(fontSize: 32),
+                          SizedBox(
+                            width: 40,
+                            child: Text(
+                              (i + 1).toString(),
+                              textAlign: .end,
+                              style: TextStyle(fontSize: 28),
+                            ),
                           ),
-                          VerticalDivider(),
                           Flexible(
                             child: Padding(
                               padding: const EdgeInsets.all(16),
@@ -164,7 +167,7 @@ class _PickingScreenState extends State<PickingScreen> {
                                         color: Colors.blueGrey,
                                       ),
                                     ),
-                                    TextSpan(text: " - "),
+                                    TextSpan(text: " "),
                                     TextSpan(
                                       text: item.descripcion,
                                       style: TextStyle(

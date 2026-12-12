@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'dart:developer';
@@ -5,12 +6,15 @@ import 'dart:developer';
 enum PickingErrorEnum(final int value, final String description) {
   cantidad(0, "Error de Cantidad"),
   producto(1, "Producto Equivocado"),
-  vencido(2, "Producto Caducado presente en Picking"),
+  porVencer(2, "Producto con fecha muy cercana a vencer"),
+  vencido(3, "Producto que ya caducó"),
+  malEstado(4, "Producto en mal estado / visiblemente roto"),
+  pickingDesordenado(5, "El picking en general está muy desordenado"),
 }
 
 enum RadioGroupPickingErrorValues(final int value) {
   faltan(0),
-  sobran(1)
+  sobran(1),
 }
 
 class PickingErrorForm extends StatefulWidget {
@@ -29,7 +33,10 @@ class PickingErrorForm extends StatefulWidget {
 
 class _PickingErrorFormState extends State<PickingErrorForm> {
   PickingErrorEnum? _selectedErrorType;
-  int? _selectedQuantityRadioGroupValue;
+  RadioGroupPickingErrorValues? _selectedQuantityErrorType;
+
+  final double _hintsFontSize = 18;
+  final double _formFontSize = 24;
 
   void _submitPickingError() {
     if (_selectedErrorType == null) {
@@ -40,52 +47,103 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text("${widget.code} - ${widget.description}", textAlign: .center),
+      title: Text(
+        "${widget.code} - ${widget.description}",
+        textAlign: .center,
+        style: TextStyle(fontWeight: .bold),
+      ),
       content: Form(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 64),
           child: Column(
-            mainAxisAlignment: .spaceEvenly,
+            spacing: 64,
             children: [
-              DropdownButtonFormField(
+              DropdownButtonFormField<PickingErrorEnum>(
                 enabled: true,
-                hint: Text("Selecciona el tipo de error"),
+                hint: Text(
+                  "Selecciona el tipo de error",
+                  style: TextStyle(fontSize: _hintsFontSize),
+                ),
                 items: PickingErrorEnum.values
                     .map(
-                      (item) => DropdownMenuItem(
-                        value: item.value,
+                      (item) => DropdownMenuItem<PickingErrorEnum>(
+                        value: item,
                         child: Text(item.description),
                       ),
                     )
                     .toList(),
                 onChanged: (value) => setState(() {
-                  _selectedErrorType =;
+                  _selectedErrorType = value;
                 }),
               ),
-              if (_selectedErrorType == PickingErrorEnum.cantidad.value)
-                RadioGroup<int>(
+              if (_selectedErrorType == PickingErrorEnum.cantidad)
+                RadioGroup<RadioGroupPickingErrorValues>(
+                  groupValue: _selectedQuantityErrorType,
                   onChanged: (value) {
                     setState(() {
-                      _selectedQuantityRadioGroupValue = value;
+                      _selectedQuantityErrorType = value;
                     });
                   },
-                  child: Row(
+                  child: Column(
                     children: [
-                      ListTile(
-                        title: Text("Faltan"),
-                        leading: Radio(value: RadioGroupPickingErrorValues.faltan),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RadioListTile<RadioGroupPickingErrorValues>(
+                              title: Text("Faltan"),
+                              value: RadioGroupPickingErrorValues.faltan,
+                            ),
+                          ),
+                          Expanded(
+                            child: RadioListTile(
+                              title: Text("Sobran"),
+                              value: RadioGroupPickingErrorValues.sobran,
+                            ),
+                          ),
+                        ],
                       ),
-                      ListTile(
-                        title: Text("Sobran"),
-                        leading: Radio(value: RadioGroupPickingErrorValues.sobran),
-                      )
+                      TextField(
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        keyboardType: .numberWithOptions(
+                          decimal: false,
+                          password: false,
+                          signed: false,
+                        ),
+                        style: TextStyle(fontSize: _formFontSize),
+                        decoration: InputDecoration(
+                          hint: Text(
+                            "Cantidad...",
+                            style: TextStyle(
+                              fontSize: _hintsFontSize,
+                              color: Colors.blueGrey,
+                            ),
+                          ),
+                        ),
+                        maxLength: 10,
+                      ),
                     ],
                   ),
                 ),
-              TextFormField(
-                maxLength: 128,
-                textAlign: .start,
-                textAlignVertical: .top,
+              SizedBox(
+                width: 800,
+                child: TextField(
+                  textAlign: .start,
+                  maxLength: 128,
+                  minLines: 1,
+                  maxLines: 3,
+                  style: TextStyle(fontSize: _formFontSize),
+                  decoration: InputDecoration(
+                    hint: Text(
+                      "Comentario Adicional",
+                      style: TextStyle(
+                        color: Colors.blueGrey,
+                        fontSize: _hintsFontSize,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -105,7 +163,10 @@ class _PickingErrorFormState extends State<PickingErrorForm> {
                   Icon(Icons.file_upload_sharp, size: 32),
                   Text(
                     "Enviar",
-                    style: TextStyle(fontWeight: .bold, fontSize: 24),
+                    style: TextStyle(
+                      fontWeight: .bold,
+                      fontSize: _formFontSize,
+                    ),
                   ),
                 ],
               ),
